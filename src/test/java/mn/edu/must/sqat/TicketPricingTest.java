@@ -50,6 +50,12 @@ class TicketPricingTest {
     }
 
     @Test
+    @DisplayName("finalPrice: negative group throws")
+    void negativeGroupThrows() {
+        assertThrows(IllegalArgumentException.class, () -> tp.finalPrice(30, false, -1));
+    }
+
+    @Test
     @DisplayName("finalPrice: weekend is more than weekday")
     void weekendCostsMore() {
         assertTrue(tp.finalPrice(30, true, 1) > tp.finalPrice(30, false, 1));
@@ -92,5 +98,6 @@ class TicketPricingTest {
     @DisplayName("finalPrice: discount follows weekend surcharge")
     void groupDiscountFollowsWeekendSurcharge() {
         assertEquals(10200, tp.finalPrice(30, true, 10));
+        assertEquals(4080, tp.finalPrice(70, true, 10));
     }
 }
