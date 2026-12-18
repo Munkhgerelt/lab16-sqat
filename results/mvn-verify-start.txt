@@ -37,7 +37,7 @@ Audit done.
 [INFO]  T E S T S
 [INFO] -------------------------------------------------------
 [INFO] Running mn.edu.must.sqat.TicketPricingTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.081 s -- in mn.edu.must.sqat.TicketPricingTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.099 s -- in mn.edu.must.sqat.TicketPricingTest
 [INFO] 
 [INFO] Results:
 [INFO] 
@@ -58,6 +58,6 @@ Audit done.
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  5.609 s
-[INFO] Finished at: 2026-12-18T10:12:04+08:00
+[INFO] Total time:  5.465 s
+[INFO] Finished at: 2026-12-18T10:38:10+08:00
 [INFO] ------------------------------------------------------------------------

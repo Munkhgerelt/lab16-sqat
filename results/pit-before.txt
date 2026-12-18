@@ -74,14 +74,14 @@ Audit done.
 [INFO] Auto adding org.junit.platform:junit-platform-launcher:jar:1.10.2 < central (https://repo.maven.apache.org/maven2, default, releases) to classpath.
 [INFO] Mutating from D:\Coding stuffs\F.CSA313\lab16-final\target\classes
 [INFO] Replacing properties in argLine "-javaagent:C:\\Users\\HomePC\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\Coding stuffs\\F.CSA313\\lab16-final\\target\\jacoco.exec"
-10:25:34?AM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
-10:25:34?AM PIT >> INFO : Created 1 mutation test units in pre scan
-10:25:34?AM PIT >> INFO : Sending 2 test classes to minion
-10:25:34?AM PIT >> INFO : Sent tests to minion
-10:25:35?AM PIT >> INFO : Calculated coverage in 0 seconds.
-10:25:35?AM PIT >> INFO : Created 1 mutation test units
-10:25:37?AM PIT >> INFO : Completed in 2 seconds
-/-\|/-\|/-\|/-\|/-\|/================================================================================
+10:38:29 AM PIT >> INFO : Verbose logging is disabled. If you encounter a problem, please enable it before reporting an issue.
+10:38:29 AM PIT >> INFO : Created 1 mutation test units in pre scan
+10:38:30 AM PIT >> INFO : Sending 2 test classes to minion
+10:38:30 AM PIT >> INFO : Sent tests to minion
+10:38:30 AM PIT >> INFO : Calculated coverage in 0 seconds.
+10:38:30 AM PIT >> INFO : Created 1 mutation test units
+10:38:32 AM PIT >> INFO : Completed in 3 seconds
+/-\|/-\|/-\|/-\|/-\|//================================================================================
 - Mutators
 ================================================================================
 > org.pitest.mutationtest.engine.gregor.mutators.RemoveConditionalMutator_ORDER_ELSE
@@ -133,9 +133,9 @@ Audit done.
 > scan classpath : < 1 second
 > coverage and dependency analysis : < 1 second
 > build mutation tests : < 1 second
-> run mutation analysis : 1 seconds
+> run mutation analysis : 2 seconds
 --------------------------------------------------------------------------------
-> Total  : 2 seconds
+> Total  : 3 seconds
 --------------------------------------------------------------------------------
 ================================================================================
 - Statistics
@@ -143,11 +143,11 @@ Audit done.
 >> Line Coverage (for mutated classes only): 18/18 (100%)
 >> Generated 31 mutations Killed 31 (100%)
 >> Mutations with no coverage 0. Test strength 100%
->> Ran 111 tests (3.58 tests per mutation)
+>> Ran 104 tests (3.35 tests per mutation)
 Enhanced functionality available at https://www.arcmutate.com/
 [INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
 [INFO] ------------------------------------------------------------------------
-[INFO] Total time:  6.206 s
-[INFO] Finished at: 2026-12-18T10:25:37+08:00
+[INFO] Total time:  6.684 s
+[INFO] Finished at: 2026-12-18T10:38:32+08:00
 [INFO] ------------------------------------------------------------------------
