@@ -1,51 +1,12 @@
-# Лаб 15 — Code review checklist (F.CSA313)
+# PR self-review checklist — Lab 16
 
-PR бүрийг доорх 6 чиглэлээр шалгаж, олдвор бүрээ PR-ын мөрөнд (inline) сэтгэгдэл болгон бичнэ.
-"LGTM" гэж бичихийн өмнө бүх хэсгийг үнэхээр шалгасан байх ёстой!
+| Direction | Self-review check | Result / evidence |
+|---|---|---|
+| Requirements | TicketPricing behavior follows the Javadoc, not starter code | PASS; source fixes are in PR #1 |
+| Boundaries | Values immediately below/at/above each boundary are covered | PASS; age and group tests in `TicketPricingTest` |
+| Exceptions | Invalid age and group sizes are rejected | PASS; -1/121 age and -1/0 group |
+| Tests | Starter regression tests retained; test names and assertions are clear | PASS; parameterized boundary table uses CsvSource |
+| Coverage | Maven JaCoCo verification gate passes | PASS; `results/mvn-verify-fixed.txt` |
+| Mutation | Survived mutants reviewed | PASS; 31/31 killed in `results/pit-after.txt`, no additional test needed |
 
-## 1. Зөв байдал (Correctness)
-
-- [ ] Код нь PR-ын тайлбарт бичсэн зорилгоо биелүүлж байна уу?
-- [ ] Хязгаарын утгууд (0, сөрөг тоо, хамгийн их/бага) зөв ажиллах уу? (Лекц 8: BVA)
-- [ ] Онцгой тохиолдол (хуваарь 0, null, хоосон утга) зохицуулагдсан уу?
-- [ ] Off-by-one (>, >= андуурах) алдаа байна уу? (Лаб 9-ийн letterGrade-ийн алдааг сана!)
-
-## 2. Тестүүд (Tests)
-
-- [ ] Шинэ код бүр тесттэй ирсэн үү?
-- [ ] Тестүүд утга шалгадаг уу, эсвэл зөвхөн "ажиллаж байна" гэж шалгадаг уу? (Лаб 11: сул тест)
-- [ ] Алдааны замыг (exception) тестэлсэн үү?
-- [ ] Тестийн нэр юуг шалгаж буйгаа хэлж чадаж байна уу?
-
-## 3. Уншигдах байдал (Readability)
-
-- [ ] Нэршил утгаа илэрхийлж байна уу? (x, temp, data биш)
-- [ ] Функц нэг л зүйл хийж байна уу? Хэт урт функц байна уу?
-- [ ] "Яагаад" гэдгийг тайлбарласан сэтгэгдэл хэрэгтэй газар байна уу?
-- [ ] Давхардсан код байна уу?
-
-## 4. Аюулгүй байдал (Security)
-
-- [ ] Гаднаас ирсэн утгыг шалгалгүй ашигласан газар байна уу?
-- [ ] Нууц үг, түлхүүр, токен код дотор хатуу бичигдсэн үү?
-- [ ] Алдааны мэдээлэл дотоод бүтцийг задруулж байна уу?
-
-## 5. Дизайн (Design)
-
-- [ ] Энэ өөрчлөлт зөв газраа (зөв класс, зөв модуль) орсон уу?
-- [ ] Шаардлагагүй нийтийн (public) гишүүн нэмэгдсэн үү?
-- [ ] Ирээдүйд өргөтгөхөд саад болох шийдэл байна уу?
-
-## 6. Процесс (Process)
-
-- [ ] PR жижиг үү? (200 мөрөөс бага байвал сайн)
-- [ ] PR-ын тайлбар "юу + яагаад + хэрхэн тестэлсэн" гурвыг агуулсан уу?
-- [ ] Commit-ын мессежүүд утга илэрхийлж байна уу?
-- [ ] CI ногоон уу? (Улаан CI-тай PR-ыг review хийхгүй!)
-
----
-
-**Санамж:** Судалгаагаар review-ийн олдворын ~25% нь худал дохио байдаг.
-Олдвор бүрээ "Энэ үнэхээр асуудал мөн үү?" гэж өөрөөсөө нэг удаа асууж байж бич.
-Гэхдээ эргэлзсэн зүйлээ асуулт хэлбэрээр бичихэд буруудахгүй:
-"Энд score = 60 үед юу болох вэ?" гэх мэт.
+Inline findings on PR #1: cover negative group size and a senior-price weekend/group combination. Both were answered with tests and a green CI run.
