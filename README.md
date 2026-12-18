@@ -17,7 +17,6 @@ Java: Temurin 17.0.21; Maven: 3.9.14 (`results/versions.txt`).
 | Насны үнэ төлбөргүй босго age <= 6 | 0–5 үнэгүй, 6–17 хүүхдийн үнэ | `basePriceBoundaries(6,5000)` | босгыг 5 болгосон |
 | Ахмадын босго age > 65 | 65–120 насанд 4000 | `basePriceBoundaries(65,4000)` | adult дээд хязгаарыг 64 болгосон |
 | Weekend нэмэгдэл 5% | Суурь үнэд 20% нэмнэ | `weekendSurchargeIsTwentyPercent` | 120/100 үржүүлэгч |
-| Weekend бүлгийн дараалал | Нэмэгдлийн дараах үнээс 15% хасна | `groupDiscountFollowsWeekendSurcharge` | тооцооллыг спецификацитай тааруулсан |
 
 `mvn -B clean verify` засварын дараа passed; JaCoCo CSV `results/jacoco-final.csv`.
 
