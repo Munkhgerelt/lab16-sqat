@@ -6,33 +6,36 @@ Java: Temurin 21.0.10; Maven: 3.9.14 (`results/versions.txt`).
 
 ## EP / BVA загвар
 
-`test-design.md`-г код өөрчлөхөөс өмнө бөглөж эхний тусгай commit-оор хадгалсан. Насны заагууд -1/0, 5/6, 17/18, 64/65, 120/121; бүлгийн эрхийн 9/10; амралтын өдөр үнэн/худал бүрт тест төлөвлөсөн. Өмнөх 8 starter regression test-ийг хэвээр үлдээн parameterized JUnit тест нэмсэн.
+`test-design.md`-г код өөрчлөхөөс өмнө бөглөж эхний тусгай commit-оор хадгалсан. Насны заагууд -1/0, 5/6, 17/18, 64/65, 120/121; бүлгийн эрхийн 9/10; амралтын өдөр үнэн/худал бүрт тест төлөвлөсөн. Starter-ын 8 regression test хадгалагдаж, `@ParameterizedTest` + `@CsvSource`-той BVA тест нэмсэн.
 
 ## PR #1 — спецификацийн тест ба засвар
 
-PR #1 холбоос удахгүй README-д нэмэгдэнэ. `results/mvn-test-red.txt`-д 20 invocation-оос 4 алдаа гарсан; жишээ нь weekend surcharge expected 12000 but was 10500, бүлгийн weekend үнэ expected 10200 but was 8925. Өөр кодын алдаа: age 6-д 0 буцаасан, age 65-д 10000 буцаасан. Кодын мөр/зааг тус бүр өөр байсан.
+[PR #1](https://github.com/Munkhgerelt/lab16-sqat/pull/1) ногоон CI-тай. `results/mvn-test-red.txt`-д 20 invocation-оос 4 алдаа гарсан; жишээ нь weekend surcharge expected 12000 but was 10500, бүлгийн weekend үнэ expected 10200 but was 8925. Өөр кодын алдаа: age 6-д 0 буцаасан, age 65-д 10000 буцаасан. Кодын байрлал өөр учраас тус тусад нь зассан.
 
 | Алдаа | Шалтгаан | Барьсан тест | Засвар |
 |---|---|---|---|
-| Насны үнэ төлбөргүй босго age <= 6 | 0–5 үнэгүй, 6–17 хүүхдийн үнэ | `basePriceBoundaries(6,5000)` | 5 гэсэн босго |
-| Ахмадын босго age > 65 | 65–120 насанд 4000 | `basePriceBoundaries(65,4000)` | `age <= 64` adult branch |
-| Weekend нэмэгдэл 5% | Суурь үнэ дээр 20% | `weekendSurchargeIsTwentyPercent` | 120/100 үржүүлэгч |
-| Бүлгийн weekend хослол | Нэмэгдэл дараа 15% discount | `groupDiscountFollowsWeekendSurcharge` | Операцын дарааллыг спецификацитай тааруулсан |
+| Насны үнэ төлбөргүй босго age <= 6 | 0–5 үнэгүй, 6–17 хүүхдийн үнэ | `basePriceBoundaries(6,5000)` | босгыг 5 болгосон |
+| Ахмадын босго age > 65 | 65–120 насанд 4000 | `basePriceBoundaries(65,4000)` | adult дээд хязгаарыг 64 болгосон |
+| Weekend нэмэгдэл 5% | Суурь үнэд 20% нэмнэ | `weekendSurchargeIsTwentyPercent` | 120/100 үржүүлэгч |
+| Weekend бүлгийн дараалал | Нэмэгдлийн дараах үнээс 15% хасна | `groupDiscountFollowsWeekendSurcharge` | тооцооллыг спецификацитай тааруулсан |
 
-Засварласан кодын дараах `mvn clean verify` ногоон; JaCoCo CSV `results/jacoco-final.csv`.
+`mvn -B clean verify` засварын дараа passed; JaCoCo CSV `results/jacoco-final.csv`.
 
 ## PR #2 — Mutation score
 
-`results/pit-before.txt` болон `results/pit-after.txt` хоёуланг нь бодитоор ажиллуулсан. Эцсийн PIT дүн 31 мутант үүсэж, 31 устсан (100%). Амьд мутант үлдээгүй тул нэмэлт mutation test шаардагдаагүй; PIT-ийн тайлангийн лог `results/pit-after.txt`-д.
+`results/pit-before.txt` ба `results/pit-after.txt`-д мутацийн ажиллуулалт хадгалагдсан. Эцсийн дүн: 31 мутант үүсэж, 31 устсан (100%). Амьд мутант үлдээгүй тул нэмэлт тест шаардлагагүй байсан. PR #2-оор PIT үр дүн, self-review хяналтын тэмдэглэл болон тайланг нэгтгэнэ.
 
-## Өөрийн review
+## Self-review
 
-Өөрийн PR #1-ийн self-review-д зааг тестийн бүрэн байдал, integer округлалт, хувиргалтын дарааллыг шалгасан. GitHub PR дээрх inline review сэтгэгдлүүдийг энд линкээр нэмж болно.
+[PR #1](https://github.com/Munkhgerelt/lab16-sqat/pull/1)-д хоёр inline self-review comment үлдээж, хоёуланд нь хариу commit хийсэн.
+
+| Олдвор | Checklist чиглэл | Хариу |
+|---|---|---|
+| `groupSize=0` тесттэй ч сөрөг утгын тал дутуу | BVA / exception behavior | `groupSize=-1` дээр exception тест нэмсэн |
+| Weekend/group нийлмэл тест зөвхөн adult үнэ ашигласан | EP combination coverage | Ахмадын 4080 үр дүнтэй нийлмэл кейс нэмсэн |
+
+Main ruleset PR болон `build` шаарддаг, force push хориглодог. `results/direct-push-rejected.txt` нь шууд push татгалзсаны бодит гаралт.
 
 ## Дүгнэлт
 
-Starter-ийн найман ногоон тест насны ангиллын хил, 20%-ийн яг хэмжээг шалгаагүй байв. EP нь хүчингүй/хүчинтэй оролтын ангиудыг ялгасан. BVA-ийн 5/6 болон 64/65 утгууд хоёр өөр алдааг тус тус илрүүлсэн. Weekend-ийн яг үр дүнгийн assert 5%-ийн зөрүүг барьсан. Бүлгийн 10 хүний boundary тест хөнгөлөлтийн босгыг шалгасан. Line coverage нь мөр гүйцэтгэсэн эсэхийг харуулдаг бол mutation testing тест буруу оператор/нөхцөлийг барьж чадах эсэхийг шалгана. PIT score 100% тул энэ suite-д үлдсэн мутант байгаагүй. Иймээс эхлээд тестээр кодын зөрүүг гаргаж, дараа нь тусдаа засвар хийх workflow бодит өөрчлөлтийн эрсдэлийг бууруулдаг.
-
-## Гаднын workflow
-
-GitHub PR, protected main болон review-ийн линкүүдийг repo үүсгэж push хийсний дараа нөхнө.
+Starter-ийн найман ногоон тест насны ангиллын хил, 20%-ийн яг хэмжээг шалгаагүй байв. EP нь хүчингүй/хүчинтэй оролтын ангиудыг ялгасан. BVA-ийн 5/6 болон 64/65 утгууд хоёр өөр алдааг илрүүлсэн. Weekend-ийн яг үр дүнгийн assert 5%-ийн зөрүүг барьсан. Бүлгийн 10 хүний boundary тест хөнгөлөлтийн босгыг шалгасан. Line coverage нь мөр гүйцэтгэсэн эсэхийг харуулдаг бол mutation testing тест буруу оператор/нөхцөлийг барьж чаддаг эсэхийг хэмждэг. Эцсийн PIT score 100% тул үлдсэн мутант байгаагүй. Тестээ эхэлж улаан болгож, кодоо тусдаа commit-оор засах нь ажлын өөрчлөлтийн шалтгааныг шалгах боломжийг нэмэгдүүлдэг.
