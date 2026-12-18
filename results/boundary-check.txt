@@ -1,0 +1,17 @@
+Local verification after extending the age and group size boundary tests.
+Apache Maven 3.9.9, Eclipse Adoptium Java 21.0.1, Maven compiler release 17.
+
+> mvn -B -ntp -Dstyle.color=never clean verify
+[INFO] You have 0 Checkstyle violations.
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+[INFO] All coverage checks have been met.
+[INFO] BUILD SUCCESS
+
+JaCoCo CSV excerpt from target/site/jacoco/jacoco.csv:
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+lab16-final,mn.edu.must.sqat,TicketPricing,0,61,0,16,0,18,0,11,0,3
+
+> mvn -B -ntp -Dstyle.color=never test-compile org.pitest:pitest-maven:mutationCoverage
+>> Line Coverage (for mutated classes only): 18/18 (100%)
+>> Generated 31 mutations Killed 31 (100%)
+[INFO] BUILD SUCCESS

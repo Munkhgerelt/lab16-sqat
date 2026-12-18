@@ -68,8 +68,8 @@ class TicketPricingTest {
     }
 
     @ParameterizedTest
-    @CsvSource({"0, 0", "5, 0", "6, 5000", "17, 5000", "18, 10000",
-            "64, 10000", "65, 4000", "120, 4000"})
+    @CsvSource({"0, 0", "1, 0", "4, 0", "5, 0", "6, 5000", "16, 5000", "17, 5000",
+            "18, 10000", "63, 10000", "64, 10000", "65, 4000", "119, 4000", "120, 4000"})
     @DisplayName("basePrice: specification boundary values")
     void basePriceBoundaries(int age, int expected) {
         assertEquals(expected, tp.basePrice(age));
@@ -87,11 +87,11 @@ class TicketPricingTest {
         assertEquals(12000, tp.finalPrice(30, true, 1));
     }
 
-    @Test
-    @DisplayName("finalPrice: group threshold is ten")
-    void groupDiscountStartsAtTen() {
-        assertEquals(10000, tp.finalPrice(30, false, 9));
-        assertEquals(8500, tp.finalPrice(30, false, 10));
+    @ParameterizedTest
+    @CsvSource({"1, 10000", "2, 10000", "9, 10000", "10, 8500", "11, 8500"})
+    @DisplayName("finalPrice: group size boundary values")
+    void groupSizeBoundaries(int groupSize, int expected) {
+        assertEquals(expected, tp.finalPrice(30, false, groupSize));
     }
 
     @Test
