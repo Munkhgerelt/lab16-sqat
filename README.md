@@ -10,20 +10,19 @@ Java: Temurin 17.0.21; Maven: 3.9.14 (`results/versions.txt`).
 
 ## PR #1 — спецификацийн тест ба засвар
 
-[PR #1](https://github.com/Munkhgerelt/lab16-sqat/pull/1) ногоон CI-тай. `results/mvn-test-red.txt`-д 20 invocation-оос 4 алдаа гарсан; жишээ нь weekend surcharge expected 12000 but was 10500, бүлгийн weekend үнэ expected 10200 but was 8925. Өөр кодын алдаа: age 6-д 0 буцаасан, age 65-д 10000 буцаасан. Кодын байрлал өөр учраас тус тусад нь зассан.
+[PR #1](https://github.com/Munkhgerelt/lab16-sqat/pull/1) ногоон CI-тай. `results/mvn-test-red.txt`-д 20 invocation-оос 4 assert унасан (гурван ялгаатай кодын алдаа); жишээ нь weekend surcharge expected 12000 but was 10500, бүлгийн weekend үнэ expected 10200 but was 8925. Өөр кодын алдаа: age 6-д 0 буцаасан, age 65-д 10000 буцаасан. Кодын байрлал өөр учраас тус тусад нь зассан.
 
 | Алдаа | Шалтгаан | Барьсан тест | Засвар |
 |---|---|---|---|
 | Насны үнэ төлбөргүй босго age <= 6 | 0–5 үнэгүй, 6–17 хүүхдийн үнэ | `basePriceBoundaries(6,5000)` | босгыг 5 болгосон |
 | Ахмадын босго age > 65 | 65–120 насанд 4000 | `basePriceBoundaries(65,4000)` | adult дээд хязгаарыг 64 болгосон |
 | Weekend нэмэгдэл 5% | Суурь үнэд 20% нэмнэ | `weekendSurchargeIsTwentyPercent` | 120/100 үржүүлэгч |
-| Weekend бүлгийн дараалал | Нэмэгдлийн дараах үнээс 15% хасна | `groupDiscountFollowsWeekendSurcharge` | тооцооллыг спецификацитай тааруулсан |
 
 `mvn -B clean verify` засварын дараа passed; JaCoCo CSV `results/jacoco-final.csv`.
 
 ## PR #2 — Mutation score
 
-[PR #2](https://github.com/Munkhgerelt/lab16-sqat/pull/2)-оор `results/pit-before.txt` ба `results/pit-after.txt` мутацийн гаралт, self-review checklist-ийг merge хийсэн. Эцсийн дүн: 31 мутант үүсэж, 31 устсан (100%). Амьд мутант үлдээгүй тул нэмэлт тест шаардлагагүй байсан. PR #2-оор PIT үр дүн, self-review хяналтын тэмдэглэл болон тайланг нэгтгэнэ.
+[PR #2](https://github.com/Munkhgerelt/lab16-sqat/pull/2)-оор `results/pit-before.txt` ба `results/pit-after.txt` мутацийн гаралт, self-review checklist-ийг merge хийсэн. Starter baseline: `results/pit-start.txt`-д 31 мутантын 23 устсан (74%). Засварын дараа 31/31 (100%) болсон; PR #2 өмнөх/дараах гүйлтүүд `results/pit-before.txt`, `results/pit-after.txt` мөн 31/31 байна. Амьд мутант үлдээгүй тул нэмэлт тест шаардлагагүй байсан. PR #2-оор PIT үр дүн, self-review хяналтын тэмдэглэл болон тайланг нэгтгэнэ.
 
 ## Self-review
 
@@ -39,5 +38,6 @@ Main ruleset PR болон `build` шаарддаг, force push хориглод
 ## Дүгнэлт
 
 Starter-ийн найман ногоон тест насны ангиллын хил, 20%-ийн яг хэмжээг шалгаагүй байв. EP нь хүчингүй/хүчинтэй оролтын ангиудыг ялгасан. BVA-ийн 5/6 болон 64/65 утгууд хоёр өөр алдааг илрүүлсэн. Weekend-ийн яг үр дүнгийн assert 5%-ийн зөрүүг барьсан. Бүлгийн 10 хүний boundary тест хөнгөлөлтийн босгыг шалгасан. Line coverage нь мөр гүйцэтгэсэн эсэхийг харуулдаг бол mutation testing тест буруу оператор/нөхцөлийг барьж чаддаг эсэхийг хэмждэг. Эцсийн PIT score 100% тул үлдсэн мутант байгаагүй. Тестээ эхэлж улаан болгож, кодоо тусдаа commit-оор засах нь ажлын өөрчлөлтийн шалтгааныг шалгах боломжийг нэмэгдүүлдэг.
+
 
 
